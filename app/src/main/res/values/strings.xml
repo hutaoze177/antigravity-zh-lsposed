@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Antigravity 中文汉化</string>
+    <string name="xposed_description">为 Android 版 Google Antigravity 提供无侵入、零权限的原生中文 UI 资源本地化（仅作用于本地字符串展示）</string>
+</resources>
