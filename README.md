@@ -17,7 +17,8 @@
 - **跨版本抗漂移（按稳定资源名匹配）**：通过 `getResourceEntryName(resId)` 动态匹配语义键名（如 `home_new_thread`、`settings_telemetry_toggle`），并写入 `ConcurrentHashMap<Int, String>` 缓存实现 $O(1)$ 零开销查找；相比硬编码 `0x7f12xxxx` 数字 ID，在 Google Antigravity 版本迭代时具备更强的稳定性。
 - **精准覆盖 `1,490` 条业务 UI 词条**：针对官方 `split_config.zh.apk` 缺失的 Antigravity 业务界面（首页、对话、设置、项目管理、插件、模型选择、远控配对、产物预览、授权提示等）提供自然简洁的简体中文译文。
 - **100% 格式化占位符安全校验**：构建前逐条校验所有 Java 格式化占位符（`%s`、`%1$s`、`%d`、`%%` 等）与 ICU 复数变量，确保 **0 错配**；已自动过滤 SVG 矢量路径及非 UI 技术键。
-- **外置词典热更新**：无需重新编译 APK，只需在手机本地放置 `/sdcard/Android/media/com.google.android.apps.antigravity/locale_zh.json` 即可实时覆盖或补充任意词条。
+- **云端插件描述展示层汉化**：针对插件市场/已安装插件列表的动态英文简介，通过 Android 框架排版入口（`BoringLayout` / `StaticLayout.Builder`）做纯展示层整句精确匹配（不碰网络层、不依赖混淆类名），并支持外置 `plugin_descriptions_zh.json` 热更新补充。
+- **外置词典热更新**：无需重新编译 APK，只需在手机本地放置 `/sdcard/Android/media/com.google.android.apps.antigravity/locale_zh.json`（或 `plugin_descriptions_zh.json`）即可实时覆盖或补充任意词条。
 - **极简纯净 & 零权限**：无桌面启动图标、`AndroidManifest.xml` 零权限申请、纯 Kotlin + Gradle Kotlin DSL 构建、安装包仅约 `2.3 MB`。
 
 ---

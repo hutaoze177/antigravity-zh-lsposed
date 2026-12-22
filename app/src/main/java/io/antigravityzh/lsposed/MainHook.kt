@@ -25,5 +25,11 @@ class MainHook : IXposedHookZygoteInit, IXposedHookLoadPackage {
             XposedBridge.log("$TAG ResourcesHook install failed: ${t.message}")
             XposedBridge.log(t)
         }
+        try {
+            PluginTextHook.install()
+        } catch (t: Throwable) {
+            XposedBridge.log("$TAG PluginTextHook install failed: ${t.message}")
+            XposedBridge.log(t)
+        }
     }
 }

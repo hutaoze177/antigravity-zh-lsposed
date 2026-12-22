@@ -33,8 +33,10 @@ jobs:
         with:
           gradle-version: '8.11.1'
 
-      - name: Validate locale_zh.json syntax
-        run: node -e "JSON.parse(require('fs').readFileSync('app/src/main/assets/locale_zh.json','utf8')); console.log('locale_zh.json OK')"
+      - name: Validate localization JSON syntax
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('app/src/main/assets/locale_zh.json','utf8')); console.log('locale_zh.json OK')"
+          node -e "JSON.parse(require('fs').readFileSync('app/src/main/assets/plugin_descriptions_zh.json','utf8')); console.log('plugin_descriptions_zh.json OK')"
 
       - name: Build Debug APK
         run: gradle assembleDebug --stacktrace
